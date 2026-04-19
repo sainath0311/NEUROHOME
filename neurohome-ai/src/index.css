@@ -1,0 +1,74 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Inter:wght@100;300;400;600&family=JetBrains+Mono:wght@300;400&display=swap');
+@import "tailwindcss";
+
+:root {
+  --prestige-bg: #050505;
+  --prestige-ink: #E0D8D0;
+  --prestige-accent: #f59e0b;
+  --prestige-surface: #111111;
+  --prestige-border: rgba(255, 255, 255, 0.05);
+}
+
+.light {
+  --prestige-bg: #F9F8F6;
+  --prestige-ink: #1C1917;
+  --prestige-accent: #f59e0b;
+  --prestige-surface: #EFEDE8;
+  --prestige-border: rgba(0, 0, 0, 0.05);
+}
+
+@theme {
+  --animate-gradient-x: gradient-x 15s ease infinite;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-serif: "Cormorant Garamond", serif;
+  --font-mono: "JetBrains Mono", monospace;
+  
+  --color-prestige-bg: var(--prestige-bg);
+  --color-prestige-ink: var(--prestige-ink);
+  --color-prestige-accent: var(--prestige-accent);
+  --color-prestige-surface: var(--prestige-surface);
+  --color-prestige-border: var(--prestige-border);
+}
+
+@keyframes gradient-x {
+  0%, 100% {
+    background-size: 200% 200%;
+    background-position: left center;
+  }
+  50% {
+    background-size: 200% 200%;
+    background-position: right center;
+  }
+}
+
+body {
+  @apply bg-prestige-bg text-prestige-ink antialiased;
+  font-family: var(--font-sans);
+  transition: background-color 0.4s cubic-bezier(0.4, 0, 0.2, 1), 
+              color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+  transition: border-color 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.font-serif {
+  font-family: var(--font-serif);
+}
+
+.font-mono {
+  font-family: var(--font-mono);
+}
+
+/* Custom scrollbar for dark theme */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-white/5 rounded-full hover:bg-white/10 transition-colors;
+}

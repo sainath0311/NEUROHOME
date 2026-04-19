@@ -1,0 +1,57 @@
+{
+  "entities": {
+    "User": {
+      "title": "User Profile",
+      "description": "Information about registered users and their AI access credentials",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "voiceRegistered": { "type": "boolean" },
+        "faceRegistered": { "type": "boolean" },
+        "isAdmin": { "type": "boolean" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Device": {
+      "title": "IoT Device",
+      "description": "Smart home devices and their current status",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "type": { "type": "string", "enum": ["light", "fan", "bulb", "socket", "led"] },
+        "room": { "type": "string" },
+        "status": { "type": "boolean" },
+        "pin": { "type": "integer" },
+        "lastUpdated": { "type": "integer" }
+      },
+      "required": ["name", "type", "status", "pin"]
+    },
+    "RoomSummary": {
+      "title": "Room Summary",
+      "description": "Aggregated data from room sensors",
+      "type": "object",
+      "properties": {
+        "temperature": { "type": "number" },
+        "humidity": { "type": "number" },
+        "motionDetected": { "type": "boolean" },
+        "lastUpdated": { "type": "integer" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "Store for user profiles"
+    },
+    "/devices/{deviceId}": {
+      "schema": "Device",
+      "description": "Collection of smart home devices controlled by the system"
+    },
+    "/rooms/{roomId}": {
+      "schema": "RoomSummary",
+      "description": "Real-time room status and sensor data"
+    }
+  }
+}

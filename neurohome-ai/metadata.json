@@ -1,0 +1,6 @@
+{
+  "name": "NeuroHome AI",
+  "description": "A sentient environment designed for the next era of human living, featuring Neural Integration, biometric security, and gesture control.",
+  "requestFramePermissions": ["camera", "microphone"],
+  "majorCapabilities": []
+}
